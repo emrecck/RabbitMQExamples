@@ -6,7 +6,7 @@ namespace RabbitMQ.Shared.ExchangeStrategies;
 
 public class WithoutExchangeStrategy : IExchangeStrategy
 {
-    public async Task PublishMessage(string message)
+    public async Task PublishMessage(string? message = null)
     {
         // RabbitMQ kanalını oluşturma
         var channel = await RabbitMqConnectionHelper.CreateChannel();
@@ -16,6 +16,6 @@ public class WithoutExchangeStrategy : IExchangeStrategy
 
         BasicProperties basicProperties = new() { Persistent = true };
 
-        await channel.BasicPublishAsync(exchange: "", routingKey: "example-queue", mandatory: false, basicProperties: basicProperties, body: Encoding.UTF8.GetBytes(message));
+        await channel.BasicPublishAsync(exchange: "", routingKey: "example-queue", mandatory: false, basicProperties: basicProperties, body: Encoding.UTF8.GetBytes(message ?? ""));
     }
 }

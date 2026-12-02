@@ -1,4 +1,4 @@
-namespace RabbitMQ.Shared;
+namespace RabbitMQ.Shared.ExchangeStrategies;
 
 public class ExchangeStrategyContext
 {
@@ -12,7 +12,7 @@ public class ExchangeStrategyContext
         }
     }
 
-    public Task PublishMessage(string message)
+    public Task PublishMessage(string? message = null)
     {
         return ExchangeStrategy.PublishMessage(message);
     }

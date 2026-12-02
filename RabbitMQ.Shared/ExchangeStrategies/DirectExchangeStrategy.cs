@@ -6,7 +6,7 @@ namespace RabbitMQ.Shared.ExchangeStrategies;
 
 public class DirectExchangeStrategy : IExchangeStrategy
 {
-    public async Task PublishMessage(string message)
+    public async Task PublishMessage(string? message = null)
     {
         var channel = await RabbitMqConnectionHelper.CreateChannel();
 
@@ -19,9 +19,9 @@ public class DirectExchangeStrategy : IExchangeStrategy
         {
             System.Console.WriteLine("Enter a message to publish: ");
             string? input = Console.ReadLine();
-            byte[] body = Encoding.UTF8.GetBytes(input);
+            byte[] body = Encoding.UTF8.GetBytes(input ?? "");
 
-            await channel.BasicPublishAsync(exchange: "direct-exchange-example", routingKey: "direct-queue-example", body: Encoding.UTF8.GetBytes(message));
+            await channel.BasicPublishAsync(exchange: "direct-exchange-example", routingKey: "direct-queue-example", body: body);
         }
 
         Console.ReadLine();
