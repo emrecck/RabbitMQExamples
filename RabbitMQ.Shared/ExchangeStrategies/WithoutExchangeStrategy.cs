@@ -14,8 +14,14 @@ public class WithoutExchangeStrategy : IExchangeStrategy
         // queue oluşturma
         await channel.QueueDeclareAsync(queue: "example-queue", exclusive: false, durable: true);
 
-        BasicProperties basicProperties = new() { Persistent = true };
 
-        await channel.BasicPublishAsync(exchange: "", routingKey: "example-queue", mandatory: false, basicProperties: basicProperties, body: Encoding.UTF8.GetBytes(message ?? ""));
+        int i = 0;
+        while (i < 9)
+        {
+            BasicProperties basicProperties = new() { Persistent = true };
+
+            await channel.BasicPublishAsync(exchange: "", routingKey: "example-queue", mandatory: false, basicProperties: basicProperties, body: Encoding.UTF8.GetBytes($"{i}-{message ?? ""}"));
+            i++;
+        }
     }
 }

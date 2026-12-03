@@ -11,7 +11,7 @@ public class WithoutExchangeConsumeStrategy : IConsumeStrategy
         var channel = await RabbitMqConnectionHelper.CreateChannel();
 
         // Kuyruk oluşturma
-        await channel.QueueDeclareAsync(queue: "example-queue", exclusive: false, durable: true, autoDelete: false);
+        await channel.QueueDeclareAsync(queue: "example-queue", exclusive: false, durable: true);
 
         // Fair dispatch: Her tüketiciye bir seferde yalnızca bir mesaj gönderilir. Consumerlara eşit yük dağılımı sağlar.
         await channel.BasicQosAsync(0, 1, false);

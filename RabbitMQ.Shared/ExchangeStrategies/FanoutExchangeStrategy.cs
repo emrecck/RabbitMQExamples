@@ -11,6 +11,7 @@ public class FanoutExchangeStrategy : IExchangeStrategy
         var channel = await RabbitMqConnectionHelper.CreateChannel();
         await channel.ExchangeDeclareAsync(exchange: "fanout_exchange", type: ExchangeType.Fanout);
 
+        System.Console.WriteLine(message);
 
         int i = 0;
         while (i < 50)

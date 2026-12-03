@@ -1,8 +1,23 @@
-﻿using RabbitMQ.Shared.ExchangeStrategies;
+﻿using RabbitMQ.Publisher;
 
 
-var exchangeStrategyContext = new ExchangeStrategyContext();
-exchangeStrategyContext.SetExchangeStrategy(new HeaderExchangeStrategy());
-await exchangeStrategyContext.PublishMessage();
+#region PointToPointDesign  
+
+// await MessageDesignsTool.PointToPointDesign();
+
+#endregion
+
+#region PublishSubscribeDesign
+
+//await MessageDesignsTool.PublishSubscribeDesign();
+
+#endregion
+
+#region RequestReplyDesign
+
+await MessageDesignsTool.RequestReplyDesign();
+
+#endregion
+
 
 Console.Read();

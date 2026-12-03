@@ -14,7 +14,7 @@ public class FanoutExchangeConsumeStrategy : IConsumeStrategy
         System.Console.WriteLine("Kuyruk adını giriniz");
         var queueName = Console.ReadLine();
 
-        await channel.QueueDeclareAsync(queue: queueName, exclusive: false);
+        await channel.QueueDeclareAsync(queue: queueName, exclusive: true);
 
         await channel.QueueBindAsync(queue: queueName,
                                      exchange: "fanout_exchange",
@@ -22,8 +22,8 @@ public class FanoutExchangeConsumeStrategy : IConsumeStrategy
 
         AsyncEventingBasicConsumer consumer = new(channel);
         await channel.BasicConsumeAsync(queue: queueName,
-                                    autoAck: true,
-                                    consumer: consumer);
+                                        autoAck: true,
+                                        consumer: consumer);
         consumer.ReceivedAsync += async (model, ea) =>
         {
             var body = ea.Body.ToArray();

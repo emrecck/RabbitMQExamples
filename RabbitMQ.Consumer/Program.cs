@@ -1,14 +1,22 @@
-﻿using System.Text;
-using RabbitMQ.Client;
-using RabbitMQ.Client.Events;
-using RabbitMQ.Shared;
-using RabbitMQ.Shared.ConsumeStrategies;
+﻿using RabbitMQ.Consumer;
 
-var consumeContext = new ConsumeStrategyContext();
-consumeContext.SetConsumeStrategy(new HeaderExchangeConsumeStrategy());
-await consumeContext.ConsumeMessageAsync();
+#region PointToPointDesign  
+
+// await MessageDesignsTool.PointToPointDesign();
+
+#endregion
+
+#region PublishSubscribeDesign
+
+//await MessageDesignsTool.PublishSubscribeDesign();
+
+#endregion
+
+#region RequestReplyDesign
+
+await MessageDesignsTool.RequestReplyDesign();
+
+#endregion
+
 
 Console.Read();
-
-
-
